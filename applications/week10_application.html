@@ -6,7 +6,7 @@
 <p>A lake conservation team estimates a fish population. It uses a fraction of a reference population, rather than an exact head count. Two surveys produce starting fractions 0.4000 and 0.4001. The team tests a simplified logistic model, \(x_{n+1}=3.9x_n(1-x_n)\), to see how these small differences might affect its projected values.</p>
 <p>The fraction \(x\) is a mathematical state between zero and one. Each update represents one hypothetical breeding season. <strong>The logistic equation has not been calibrated to this lake.</strong> Its role here is to show what can happen when a forecast depends sensitively on an uncertain starting state.</p>
 <div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Survey A</th><th>Survey B</th></tr></thead><tbody><tr><td>Starting fraction</td><td>0.4000</td><td>0.4001</td></tr><tr><td>Parameter \(r\)</td><td>3.9</td><td>3.9</td></tr><tr><td>Update rule</td><td colspan="2">Multiply the current fraction by \(3.9(1-\text{current fraction})\)</td></tr></tbody></table></div>
-<p>The team chooses a difference of 0.1 between predicted fractions as an illustration of a decision threshold. This is a teaching threshold, not an established biological safety standard.</p>
+<p>The team chooses a difference of 0.1 between predicted fractions as its decision threshold.</p>
 </section>
 <section class="card" id="appcalc"><div class="section-label">1 · Calculate before interpreting</div><h2>The first prediction</h2>
 <p>Use the rule for Survey A first. Substitute 0.4000 into both appearances of the current fraction. Then do the same for Survey B.</p>
