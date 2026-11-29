@@ -19,7 +19,7 @@
 .course-stage .table-wrap{max-width:100%;overflow-x:auto}
 .course-rail :last-child,.course-stage :last-child{margin-bottom:0}
 @media(max-width:900px){.course-workspace{grid-template-columns:1fr}.course-rail{position:static;max-height:none;overflow:visible}.course-rail .actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}.course-rail .controls,.course-rail .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
-@media(max-width:600px){.course-rail .controls,.course-rail .grid{grid-template-columns:1fr}.course-rail{padding:12px}.course-workspace{gap:12px}.course-stage .chart svg,.course-stage .svg-wrap svg{min-width:0}}
+@media(max-width:600px){.course-rail .controls,.course-rail .grid{grid-template-columns:1fr}.course-rail{padding:12px}.course-workspace{gap:12px}.course-stage .chart,.course-stage .svg-wrap{overflow-x:auto}}
 @media print{.course-workspace{display:block}.course-rail{position:static;max-height:none;overflow:visible;break-inside:avoid}.course-stage .chart,.course-stage .svg-wrap{overflow:visible}}
 
 /* Normalize existing specialist rails without disturbing their component layouts. */

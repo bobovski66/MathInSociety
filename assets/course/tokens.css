@@ -1,0 +1,16 @@
+/* Shared light palette for every course resource, including the assessment dashboard. */
+:root{
+  --course-paper:#f2f2e8;
+  --course-card:#fffef8;
+  --course-ink:#293329;
+  --course-muted:#52604f;
+  --course-line:#d8ddcd;
+  --course-olive:#536240;
+  --course-olive-dark:#33432f;
+  --course-gold:#a55c21;
+  --course-teal:#17677a;
+  --course-soft:#eaf0e2;
+  --course-warm:#fbefdf;
+  --course-error:#943c2d;
+  --course-radius:18px;
+}
