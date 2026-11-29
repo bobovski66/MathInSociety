@@ -16,4 +16,10 @@
   --course-link:#89551f;
   --course-link-hover:#33432f;
   --course-link-dark:#f4d68b;
+  --course-button:var(--course-olive);
+  --course-button-hover:var(--course-olive-dark);
+  --course-button-text:#fffef8;
+  --course-button-soft:var(--course-soft);
+  --course-button-dark:#b3c39b;
+  --course-button-dark-hover:#c8d5b5;
 }
