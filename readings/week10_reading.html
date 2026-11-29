@@ -51,7 +51,7 @@
 <p>The team wants to see what would happen if each estimate were used in the same mathematical forecasting rule. Would you expect the two predictions to stay close? Before answering, let's actually calculate.</p>
 <p>The <strong>logistic map</strong> updates a number according to</p>
 <div class="example"><p>\[x_{n+1}=r x_n(1-x_n).\]</p></div>
-<p>Here \(x_n\) is the current value, and \(x_{n+1}\) is the new value. The parameter \(r\) controls the update; we'll use \(r=3.9\). This is a simplified mathematical model, <em>not</em> a formula that has been tested and calibrated for this particular lake.</p>
+<p>Here \(x_n\) is the current value, and \(x_{n+1}\) is the new value. The parameter \(r\) controls the update; we'll use \(r=3.9\).</p>
 <p>For the first estimate, the first update is</p>
 <p class="scratch">\(x_1=3.9(0.4000)(1-0.4000)=3.9(0.4000)(0.6000)=0.936000.\)</p>
 <p>Now try the same calculation with 0.4001. Be careful to subtract the new input from 1. You should get approximately <strong>0.936078</strong>. The first-step predictions are still nearly identical.</p>
