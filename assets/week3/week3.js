@@ -126,3 +126,6 @@ function preparePrint(){
 function init(){initAnswers();initExplorer();initWeights();document.querySelectorAll('[data-print-page]').forEach(b=>b.addEventListener('click',()=>window.print()));window.addEventListener('beforeprint',preparePrint);window.addEventListener('afterprint',()=>document.querySelectorAll('.print-answer').forEach(e=>e.remove()));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })(typeof globalThis!=='undefined'?globalThis:this);
+
+/* Load the shared written-response layout after the original module code. */
+(function(){if(typeof document==="undefined"||!document.currentScript||!document.querySelector("main textarea[data-save],main textarea[data-answer],main .question textarea"))return;const s=document.createElement("script");s.src=new URL("../course/responses.js",document.currentScript.src).href;document.head.appendChild(s)})();
