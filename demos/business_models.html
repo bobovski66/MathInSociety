@@ -44,7 +44,7 @@
  .business-rail{display:none}
  .business-display .chart:has(svg){overflow:visible}
 }
-</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../assets/week7/week7.js"></script><script defer src="../assets/week7/business_models_interactive.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a href="../index.html">← MATH&amp; 107 · Math in Society</a><span>Centralia College · Dr Lee</span></header><nav class="unit-nav" aria-label="Week 7 materials"><a href="../readings/week7_reading.html">Reading</a><a href="../demos/business_models.html" aria-current="page">Explorer</a><a href="../labs/week7_lab.html">Laboratory</a><a href="../applications/week7_application.html">Food stand</a><a href="../applications/week7_ai.html">AI service</a><a href="../discussions/week7_discussion.html">Discussion</a></nav><main class="wrap business-wrap" id="main"><header class="hero"><div class="eyebrow">Week 7 / Explorer</div><h1>Exploring cost, revenue, and profit</h1><p class="lead">Move the sliders to see how monthly costs, revenue, and profit fit together.</p></header>
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../assets/week7/week7.js"></script><script defer src="../assets/week7/business_models_interactive.js"></script><link rel="stylesheet" href="../assets/course/explorer.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a href="../index.html">← MATH&amp; 107 · Math in Society</a><span>Centralia College · Dr Lee</span></header><nav class="unit-nav" aria-label="Week 7 materials"><a href="../readings/week7_reading.html">Reading</a><a href="../demos/business_models.html" aria-current="page">Explorer</a><a href="../labs/week7_lab.html">Laboratory</a><a href="../applications/week7_application.html">Food stand</a><a href="../applications/week7_ai.html">AI service</a><a href="../discussions/week7_discussion.html">Discussion</a></nav><main class="wrap business-wrap course-explorer" id="main"><header class="hero"><div class="eyebrow">Week 7 / Explorer</div><h1>Exploring cost, revenue, and profit</h1><p class="lead">Move the sliders to see how monthly costs, revenue, and profit fit together.</p></header>
 <section class="card business-explorer" aria-labelledby="business-heading">
 <h2 id="business-heading">A candle business</h2>
 <div class="business-intro">
@@ -52,8 +52,8 @@
 <p>The total <strong>cost</strong> combines a fixed expense, <strong>F</strong>, with a cost of <strong>v</strong> dollars per candle: <strong>C(q) = F + vq</strong>. The <strong>revenue</strong> is the price <strong>p</strong> times the number sold: <strong>R(q) = pq</strong>. Subtract cost from revenue to get <strong>profit</strong>: <strong>P(q) = R(q) − C(q) = (p − v)q − F</strong>.</p>
 <p>Move the sliders to change the assumptions. The model treats the selling price and cost per candle as constant and assumes all candles produced are sold.</p>
 </div>
-<div class="business-workspace">
-<aside class="business-rail" aria-label="Business model sliders">
+<div class="business-workspace course-workspace">
+<aside class="business-rail course-rail" aria-label="Business model sliders">
 <h3>Change the assumptions</h3>
 <div class="slider-controls">
 <div class="slider-group"><div class="slider-head"><label for="F">Fixed monthly cost</label><output id="FValue" for="F">$180.00</output></div><input id="F" type="range" min="0" max="400" step="10" value="180"><p class="small">Paid even when nothing sells.</p></div>
@@ -63,7 +63,7 @@
 </div>
 <p id="businessError" class="chart-error" role="status"></p>
 </aside>
-<div class="business-display">
+<div class="business-display course-stage">
 <h3>Cost, revenue, and profit</h3>
 <div class="business-equations" aria-label="Equations with current values">
 <div class="business-equation"><strong>Cost</strong><output id="businessCostFormula">C(q) = 180 + 4q</output></div>

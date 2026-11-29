@@ -6,3 +6,7 @@
 
 .philosophy{padding-top:48px;padding-bottom:12px}.philosophy h2{font:600 clamp(1.7rem,3vw,2.4rem)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0 0 16px}.philosophy>p{max-width:95ch;color:var(--muted)}.philosophy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:26px}.philosophy-grid article{border-top:2px solid var(--line);padding-top:14px}.philosophy-grid h3{font-size:1.08rem;color:var(--forest);margin:0 0 8px;line-height:1.4}.philosophy-grid p{font-size:.95rem;margin:0;line-height:1.75}.guide h2{margin-top:0}
 @media(max-width:760px){.philosophy-grid{grid-template-columns:1fr;gap:20px}.philosophy{padding-top:32px}}
+
+/* Align the special history reader with the common course palette while retaining its timeline. */
+:root{color-scheme:light;--cream:#f2f2e8;--paper:#fffef8;--ink:#293329;--muted:#52604f;--dark:#33432f;--forest:#536240;--green:#536240;--gold:#a55c21;--line:#d8ddcd;--blue:#17677a;--radius:18px}
+.history-unit-nav{background:var(--cream)}.history-unit-nav a{color:var(--muted);font-weight:650}.history-unit-nav a[aria-current=page]{background:var(--forest);color:white}.study-route textarea{min-height:10rem;field-sizing:content}
