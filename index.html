@@ -73,7 +73,10 @@ html[data-theme="dark"] .exam-break a{color:#262819;background:#fff4d3;border-ra
 .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
 .next-card{display:flex;justify-content:space-between;gap:15px;align-items:center;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));padding:16px;border-radius:14px}
 .primary-btn,.secondary-btn,.danger-btn{border-radius:10px;padding:9px 13px;font-weight:750}
-.primary-btn{border:1px solid var(--accent);background:var(--accent);color:#fff}
+.primary-btn{border:1px solid var(--course-button);background:var(--course-button);color:var(--course-button-text)}
+.primary-btn:hover{background:var(--course-button-hover);border-color:var(--course-button-hover)}
+html[data-theme="dark"] .primary-btn{background:var(--course-button-dark);border-color:var(--course-button-dark);color:var(--course-olive-dark)}
+html[data-theme="dark"] .primary-btn:hover{background:var(--course-button-dark-hover);border-color:var(--course-button-dark-hover)}
 .secondary-btn{border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .danger-btn{border:1px solid var(--bad);background:transparent;color:var(--bad)}
 .module-card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:15px 0;overflow:hidden;box-shadow:var(--shadow)}
@@ -115,7 +118,8 @@ tr:last-child td{border-bottom:0}
 .question-prompt{font-size:1.02rem;font-weight:680;margin:7px 0 12px}
 .options{display:grid;gap:8px}
 .option{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card-2)}
-.option input{margin-top:3px;accent-color:var(--accent)}
+.option input{margin-top:3px;accent-color:var(--course-button)}
+html[data-theme="dark"] .option input{accent-color:var(--course-button-dark)}
 .numeric-input{max-width:280px;border:1px solid var(--line);background:var(--card-2);color:var(--ink);border-radius:9px;padding:9px 10px}
 .feedback{min-height:1.25em;margin-top:9px;font-size:.9rem}
 .feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.feedback.warn{color:var(--warn)}
