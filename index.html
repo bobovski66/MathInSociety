@@ -250,7 +250,7 @@ window.typesetMath = function(nodes){
         <div class="panel">
           <h3>Course sequence</h3>
           <p class="grade-note">The course begins with counting and data, moves through probability and feedback, then studies networks, binary computation, and the surprising behavior of repeated mathematical rules.</p>
-          <div id="dashboardWeeks"></div>
+          <div id="dashboardWeeks"></div><p style="margin:14px 0 0"><a href="capstone.html"><strong>Concluding module — Mathematics, Information, and Society</strong></a><br><small>Bring the course together and prepare for the final examination.</small></p>
         </div>
       </section>
 
@@ -484,6 +484,17 @@ function renderModules(){
       html+=`<section class="exam-break"><div><h3>Midterm Examination</h3><p>Weeks 1–4 · ${ms.correct} of ${ms.total} questions mastered</p></div><div class="quiz-actions"><span class="badge">${Math.round(ms.score)}%</span><button class="secondary-btn" data-open-assessment="midterm">Open midterm</button><a href="quizzes/midterm.html" target="_blank" rel="noopener">Direct exam link</a></div></section>`;
     }
   });
+  html+=`<article class="module-card" id="concluding-module">
+    <div class="module-head"><div class="badge">Wrap-up</div><div><h3>Mathematics, Information, and Society</h3><p>Bring the ten weeks together through observations, models, decisions, feedback, and a community water-system investigation.</p></div><div class="completion-label">Concluding module</div></div>
+    <div class="module-body">
+      <div class="resource-row"><div class="resource-kind">Reading</div><div class="resource-links"><a href="capstone.html#reading">The Big Picture</a><small>How mathematics connects observation, representation, knowledge, and action.</small></div><div></div></div>
+      <div class="resource-row"><div class="resource-kind">Demo</div><div class="resource-links"><a href="capstone.html#explorer">Community Water System Explorer</a><small>Compare conservation policies, reporting delays, network failures, and water supply.</small></div><div></div></div>
+      <div class="resource-row"><div class="resource-kind">Guided Lab</div><div class="resource-links"><a href="capstone.html#lab">Managing a Community</a><small>Eight connected mathematical investigations with downloadable responses.</small></div><div></div></div>
+      <div class="resource-row"><div class="resource-kind">Application</div><div class="resource-links"><a href="capstone.html#application">Mathematics in a System You Know</a><small>Investigate a familiar system using the course's mathematical ideas.</small></div><div></div></div>
+      <div class="resource-row"><div class="resource-kind">Discussion</div><div class="resource-links"><a href="capstone.html#discussion">What Can Mathematics Tell Us?</a><small>Reflect on evidence, prediction, mathematical choices, and human judgment.</small></div><div></div></div>
+      <div class="resource-row"><div class="resource-kind">Review</div><div class="resource-links"><a href="capstone.html#review">Comprehensive Review</a><small>Practice from every week with worked solutions and links to the readings.</small></div><div></div></div>
+    </div>
+  </article>`;
   const fs=assessmentStats('final');
   html+=`<section class="exam-break"><div><h3>Final Examination</h3><p>Comprehensive · ${fs.correct} of ${fs.total} questions mastered</p></div><div class="quiz-actions"><span class="badge">${Math.round(fs.score)}%</span><button class="secondary-btn" data-open-assessment="final">Open final</button><a href="quizzes/final.html" target="_blank" rel="noopener">Direct exam link</a></div></section>`;
   c.innerHTML=html;
