@@ -2,3 +2,5 @@
 /* The lecture atlas retains its high-contrast dark drawing canvas and projection controls. */
 :root{color-scheme:light;--paper:var(--course-paper);--card:var(--course-card);--ink:var(--course-ink);--muted:var(--course-muted);--border:var(--course-line);--olive:var(--course-olive);--gold:var(--course-gold);--teal:var(--course-teal);--side:var(--course-soft)}
 .atlas-unit-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--paper)}.atlas-unit-nav a{color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:650;padding:6px 12px;border-radius:25px}.atlas-unit-nav a:hover{background:var(--side)}.atlas-unit-nav a[aria-current=page]{background:var(--olive);color:white}.atlas-unit-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}body.presentation .atlas-unit-nav{display:none}@media print{.atlas-unit-nav{display:none}}
+
+.footnote a{color:var(--course-link);text-decoration:underline;text-underline-offset:3px}

@@ -11,3 +11,5 @@
 /* Align the special history reader with the common course palette while retaining its timeline. */
 :root{color-scheme:light;--cream:var(--course-paper);--paper:var(--course-card);--ink:var(--course-ink);--muted:var(--course-muted);--dark:var(--course-olive-dark);--forest:var(--course-olive);--green:var(--course-olive);--gold:var(--course-gold);--line:var(--course-line);--blue:var(--course-teal);--radius:var(--course-radius)}
 .history-unit-nav{background:var(--cream)}.history-unit-nav a{color:var(--muted);font-weight:650}.history-unit-nav a[aria-current=page]{background:var(--forest);color:white}.study-route textarea{min-height:10rem;field-sizing:content}
+
+.study-route a,.further a,.references a{color:var(--course-link);text-underline-offset:3px;text-decoration:underline}
