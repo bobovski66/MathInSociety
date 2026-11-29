@@ -31,7 +31,7 @@
 .w10-stage svg[data-graph]{width:100%;height:auto;display:block;overflow:visible;background:#fff;border:1px solid var(--line);border-radius:10px}
 .w10-tabs{display:grid;gap:8px}
 .w10-tabs button{width:100%;text-align:left;background:#fff;color:var(--olive-dark);border:1px solid var(--line)}
-.w10-tabs button[aria-pressed=true]{border-color:var(--teal);background:#e0edf0;box-shadow:inset 4px 0 var(--teal)}
+.w10-tabs button[aria-pressed=true]{border-color:var(--course-button);background:var(--course-button-soft);box-shadow:inset 4px 0 var(--course-button)}
 .w10-pane[hidden]{display:none!important}
 .w10-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}
 .w10-metric{padding:12px;background:#f0f4e9;border:1px solid var(--line);border-radius:10px}
