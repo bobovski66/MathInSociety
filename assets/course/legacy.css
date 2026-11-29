@@ -22,7 +22,7 @@ thead th,th{background:var(--soft);color:var(--olive-dark)}
 .rail.course-rail button{margin:5px 0;min-height:40px}
 .rail.course-rail .tools{display:flex;flex-wrap:wrap;gap:5px}
 .rail.course-rail .tools button{width:auto;flex:1 1 100px}
-main textarea{min-height:10rem}
+@media screen{main textarea{min-height:10rem;field-sizing:content}}
 @media(max-width:900px){.workspace.course-workspace{grid-template-columns:1fr}.rail.course-rail{position:static;max-height:none;overflow:visible}}
 @media(max-width:760px){body{font-size:16px}main.wrap{padding:20px 16px 45px}.card{padding:22px 18px}.unit-nav a{padding:6px 9px;font-size:.8rem}}
 @media print{main.wrap{max-width:none;padding:0}.card{padding:0;border:0;box-shadow:none}.workspace.course-workspace{display:block}.rail.course-rail{position:static;max-height:none;overflow:visible}}

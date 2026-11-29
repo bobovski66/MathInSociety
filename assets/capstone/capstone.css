@@ -39,3 +39,6 @@
 @media(max-width:900px){.sim{grid-template-columns:1fr}}
 @media(max-width:760px){.narrative{max-width:none}.cycle{justify-content:flex-start}.chart-frame{padding:8px}}
 @media print{.narrative{max-width:none}.rail{display:none!important}.sim{display:block}.chart-frame{break-inside:avoid}#lab .problem{break-inside:auto}textarea{min-height:95px}#explorer details{display:block}}
+
+/* Keep the capstone's deliberately generous initial response areas. */
+@media screen{#lab textarea[data-answer]{field-sizing:fixed;min-height:10rem}#lab #q4,#lab #q5{min-height:18rem}#lab #q8{min-height:23rem}#application textarea[data-answer]{min-height:14rem}}

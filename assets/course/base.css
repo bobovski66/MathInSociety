@@ -7,4 +7,4 @@
 @media print{.figure,.chart{overflow:visible}.figure img,.chart svg{min-width:0;width:100%}}
 
 /* Written responses: generous starting space, with automatic growth in supporting browsers. */
-@media screen{main textarea[data-save],main textarea[data-answer],main .question textarea{min-height:10rem;resize:vertical;field-sizing:content;width:100%}}
+@media screen{main textarea[data-save],main .question textarea{min-height:10rem;resize:vertical;field-sizing:content;width:100%}}
