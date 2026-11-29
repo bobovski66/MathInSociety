@@ -486,7 +486,7 @@ function renderModules(){
         <div class="resource-row"><div class="resource-kind">Discussion</div><div class="resource-links">${resourceHtml(w.discussion)}</div><div class="completion-label" style="visibility:hidden">Resource</div></div>
         <div class="resource-row"><div class="resource-kind">Weekly Quiz</div>
           <div><strong>${ASSESSMENTS[w.quiz].title}</strong><small style="display:block;color:var(--muted);margin-top:3px">${ASSESSMENTS[w.quiz].questions.length} questions. Review any answers you miss.</small></div>
-          <div class="quiz-actions"><span class="badge ${qs.complete?'good':qs.correct?'warn':''}">${Math.round(qs.score)}%</span><button class="primary-btn" data-open-assessment="${w.quiz}">${qs.correct?'Continue quiz':'Open quiz'}</button><a href="quizzes/week${w.week}.html" target="_blank" rel="noopener">Direct quiz link</a></div>
+          <div class="quiz-actions"><span class="badge ${qs.complete?'good':qs.correct?'warn':''}">${Math.round(qs.score)}%</span><button class="secondary-btn" data-open-assessment="${w.quiz}">${qs.correct?'Continue quiz':'Open quiz'}</button><a href="quizzes/week${w.week}.html" target="_blank" rel="noopener">Direct quiz link</a></div>
         </div>
       </div>
     </article>`;
