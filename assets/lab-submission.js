@@ -63,6 +63,46 @@
     "body.math107-print-ready .student-bar,body.math107-print-ready .tools,body.math107-print-ready .screenonly,body.math107-print-ready .no-print,body.math107-print-ready .actions,body.math107-print-ready .field-feedback,body.math107-print-ready .section-feedback,body.math107-print-ready #saveStatus,body.math107-print-ready #savestatus,body.math107-print-ready #sectionCount,body.math107-print-ready button{display:none!important}",
     "}"
   ].join("\n");
+  const panelCSS = [
+    ".lab-submission-panel{box-sizing:border-box;display:block;margin:22px 0;padding:18px 20px;border:1px solid #cbd6c7;border-radius:10px;background:#f2f5ed;color:#273328}",
+    ".lab-submission-panel h2{font-size:1.05rem;line-height:1.4;margin:0 0 12px;color:#394e35;letter-spacing:0}",
+    ".lab-submission-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}",
+    ".lab-submission-name{flex:1 1 220px;min-width:0}",
+    ".lab-submission-name label{display:block;font-size:.88rem;font-weight:650;margin:0 0 5px}",
+    ".lab-submission-name input{box-sizing:border-box;display:block;width:100%;min-height:42px;padding:8px 10px;border:1px solid #aebfab;border-radius:6px;background:white;color:#273328;font:inherit}",
+    ".lab-submission-panel button{box-sizing:border-box;min-height:42px;padding:8px 13px;font:650 .88rem/1.4 system-ui,sans-serif;border:1px solid #475b3b;border-radius:6px;background:#475b3b;color:white;cursor:pointer;margin:0;white-space:normal}",
+    ".lab-submission-panel button[data-download-filled-html]{background:white;color:#394e35}",
+    ".lab-submission-panel button:disabled{opacity:.6;cursor:wait}",
+    ".lab-submission-panel :focus-visible{outline:3px solid #bd8836;outline-offset:3px}",
+    ".lab-submission-panel .lab-submission-status{font-size:.82rem;line-height:1.45;margin:8px 0 0;color:#52634d;min-height:0}",
+    ".lab-submission-panel .lab-submission-status:empty{display:none}",
+    "@media(max-width:600px){.lab-submission-panel{padding:14px}.lab-submission-row{align-items:stretch}.lab-submission-name{flex-basis:100%}.lab-submission-panel button{flex:1 1 150px}}",
+    "@media print{.lab-submission-panel{display:none!important}}"
+  ].join("\n");
+  function setSubmissionStatus(message) {
+    document.querySelectorAll("[data-submission-status]").forEach(node => {node.textContent = message;});
+  }
+  function requireName(button, action) {
+    const field = button.closest(".lab-submission-panel")?.querySelector("input[data-submission-name]");
+    const primary = document.getElementById("studentName");
+    if (field && primary && field.value !== primary.value) {
+      primary.value = field.value;
+      primary.dispatchEvent(new Event("input", {bubbles:true}));
+    }
+    if (!primary?.value.trim()) {
+      setSubmissionStatus("Enter your name before " + action + " your lab.");
+      (field || primary)?.focus();
+      return false;
+    }
+    setSubmissionStatus("");
+    return true;
+  }
+  function flushSavedWork() {
+    // Use the existing explicit save action where the module provides one;
+    // other modules already save on input. Never reset checking state.
+    document.querySelector("[data-save-work]")?.click();
+  }
+
   function fillAnswer(node, field) {
     const answer = responseText(field);
     const blank = !answer.trim();
@@ -105,39 +145,50 @@
     const main = document.querySelector("main");
     if (!main || !main.querySelector(fieldSelector)) return;
     const style = document.createElement("style");
-    style.textContent = printCSS;
+    style.textContent = panelCSS + "\n" + printCSS;
     document.head.appendChild(style);
     const name = document.getElementById("studentName");
+    const otherName = document.getElementById("studentNameBottom");
     const key = "math107_submission_student_name";
-    if (name) {
-      // Keep the original per-lab storage intact; only share the name.
+    if (name && otherName) {
       try {
-        if (!name.value.trim()) name.value = localStorage.getItem(key) || "";
+        const sharedName = localStorage.getItem(key);
+        if (sharedName !== null) name.value = sharedName;
+        else if (name.value) localStorage.setItem(key, name.value);
       } catch (_) {}
+      otherName.value = name.value;
       name.addEventListener("input", () => {
+        otherName.value = name.value;
         try { localStorage.setItem(key, name.value); } catch (_) {}
+        setSubmissionStatus("");
       });
+      otherName.addEventListener("input", () => {
+        name.value = otherName.value;
+        name.dispatchEvent(new Event("input", {bubbles:true}));
+      });
+    }
+    const saveStatus = document.getElementById("saveStatus") || document.getElementById("savestatus");
+    const bottomSaveStatus = document.getElementById("saveStatusBottom");
+    if (saveStatus && bottomSaveStatus) {
+      const mirror = () => {
+        const value = saveStatus.textContent.trim();
+        bottomSaveStatus.textContent = value || "Responses save in this browser as you work.";
+      };
+      mirror();
+      if (typeof MutationObserver !== "undefined") {
+        new MutationObserver(mirror).observe(saveStatus, {childList:true,characterData:true,subtree:true});
+      }
     }
     window.addEventListener("beforeprint", preparePrint);
     window.addEventListener("afterprint", clearPrint);
-    // Direct preparation also covers print buttons in browsers which
-    // dispatch beforeprint late. Existing answer autosave stays untouched.
-    document.addEventListener("click", event => {
-      const button = event.target.closest?.("[data-print-work],#printlab,#printwork");
-      if (!button) return;
-      const status = document.getElementById("printStatus");
-      if (name && !name.value.trim()) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (status) status.textContent = "Enter your name before printing your completed work.";
-        name.focus();
-        return;
-      }
-      if (status) status.textContent = "";
-      preparePrint();
-      // Existing module print handlers still run (including save-now in
-      // Weeks 1–7); the capstone and legacy labs retain their own button.
-    }, true);
+    document.querySelectorAll("[data-lab-print]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (!requireName(button, "printing")) return;
+        flushSavedWork();
+        preparePrint();
+        window.print();
+      });
+    });
   }
 
   function freezeResponses(original, copy) {
@@ -214,7 +265,7 @@
     copy.removeAttribute("data-legacy-store");
     // Remove checking UI and answer keys, but keep all question wording and figures.
     copy.querySelectorAll(".student-bar,.progress,.no-print,.actions,.next,.footer,.print-name," +
-      ".print-answer,.math107-print-response,.field-feedback,.section-feedback,.tools,.screenonly,#saveStatus,#savestatus,button,script").forEach(function (node) { node.remove(); });
+      ".print-answer,.math107-print-response,.field-feedback,.section-feedback,.tools,.screenonly,.lab-submission-panel,#saveStatus,#savestatus,#sectionCount,button,script").forEach(function (node) { node.remove(); });
     copy.querySelectorAll("[hidden]").forEach(function (node) { node.remove(); });
     copy.querySelectorAll("[data-answer],[data-hint],[data-tolerance],[data-success]").forEach(function (node) {
       ["data-answer","data-hint","data-tolerance","data-success"].forEach(function (attr) { node.removeAttribute(attr); });
@@ -227,16 +278,12 @@
   async function downloadFilledLab(button) {
     const main = document.querySelector("main");
     const nameControl = document.getElementById("studentName");
-    const status = document.getElementById("printStatus");
-    if (!main || !nameControl) return;
+    if (!main || !nameControl || !requireName(button, "downloading")) return;
     const student = nameControl.value.trim();
-    if (!student) {
-      if (status) status.textContent = "Enter your name before downloading your completed lab.";
-      nameControl.focus();
-      return;
-    }
-    button.disabled = true;
-    if (status) status.textContent = "Preparing your filled HTML copy…";
+    flushSavedWork();
+    const buttons = document.querySelectorAll("[data-download-filled-html]");
+    buttons.forEach(node => {node.disabled = true;});
+    setSubmissionStatus("Preparing your completed HTML copy…");
     try {
       if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
         try { await window.MathJax.startup.promise; } catch (_) {}
@@ -275,21 +322,18 @@
       link.click();
       link.remove();
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-      if (status) status.textContent = "Downloaded a filled HTML copy. Your browser autosave is unchanged.";
+      setSubmissionStatus("Downloaded a completed HTML copy. Your browser autosave is unchanged.");
     } catch (error) {
-      if (status) status.textContent = "Couldn't prepare the HTML copy. Try again or use Print / save.";
+      setSubmissionStatus("Couldn’t prepare the HTML copy. Try again or use Print / save PDF.");
       if (typeof console !== "undefined") console.error("Lab HTML download failed", error);
     } finally {
-      button.disabled = false;
+      buttons.forEach(node => {node.disabled = false;});
     }
   }
 
   function init() {
     initPrint();
     document.querySelectorAll("[data-download-filled-html]").forEach(function (button) {
-      // Replace the old Weeks 8–9 HTML download handlers with a static,
-      // self-contained completed copy, never a script that reloads storage.
-      button.onclick = null;
       button.addEventListener("click", function () { downloadFilledLab(button); });
     });
   }
