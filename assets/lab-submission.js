@@ -11,7 +11,8 @@
     ".submission-answer{display:block;min-height:2em;max-width:100%;background:#fff;border:1px solid #b7c9bc;",
     " border-radius:7px;margin:7px 0 15px;padding:9px 12px;color:#172c21;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}",
     ".submission-answer.unanswered{font-weight:400;font-style:italic;color:#67766b}",
-    ".submission-copy .question{break-inside:avoid}",
+    ".submission-copy .question{break-inside:auto}",
+    ".submission-answer.preformatted{font-family:ui-monospace,Consolas,monospace;tab-size:4}",
     ".submission-copy .question label{display:block;font-weight:600}",
     ".submission-copy .lab-part{break-inside:auto}",
     ".submission-copy .hero{margin-bottom:20px}",
@@ -43,6 +44,102 @@
     return String(field.value || "");
   }
 
+
+  // Print the live answers as normal text, not native form controls.
+  // Native textareas can clip content and the course print CSS hides inputs.
+  const fieldSelector = "input[data-save],select[data-save],textarea[data-save]," +
+    "input[data-answer],select[data-answer],textarea[data-answer]";
+  const printCSS = [
+    ".math107-print-response{display:none!important}",
+    "@media print{",
+    "body.math107-print-ready .math107-print-field{display:none!important}",
+    "body.math107-print-ready .math107-print-response{display:block!important;box-sizing:border-box;width:100%;max-width:100%;height:auto!important;min-height:1.6em;max-height:none!important;overflow:visible!important;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;line-height:1.5;margin:4px 0 12px;padding:6px 8px;border:1px solid #b3b3b3;border-radius:3px;background:#fff!important;color:#111!important;font-weight:500;break-inside:auto;orphans:2;widows:2}",
+    "body.math107-print-ready .math107-print-response.unanswered{font-style:italic;color:#555!important;font-weight:400}",
+    "body.math107-print-ready .math107-print-response.preformatted,.submission-answer.preformatted{font-family:ui-monospace,Consolas,monospace;tab-size:4}",
+    "body.math107-print-ready .question,body.math107-print-ready .problem,body.math107-print-ready .card{break-inside:auto!important;overflow:visible!important}",
+    "body.math107-print-ready .math107-print-grid{display:block!important}",
+    "body.math107-print-ready main label{break-after:avoid}",
+    "body.math107-print-ready #printName{display:block!important;margin:0 0 12px;padding:6px 0;border-bottom:1px solid #aaa;color:#111!important;font-size:11pt}",
+    "body.math107-print-ready .student-bar,body.math107-print-ready .tools,body.math107-print-ready .screenonly,body.math107-print-ready .no-print,body.math107-print-ready .actions,body.math107-print-ready .field-feedback,body.math107-print-ready .section-feedback,body.math107-print-ready #saveStatus,body.math107-print-ready #savestatus,body.math107-print-ready #sectionCount,body.math107-print-ready button{display:none!important}",
+    "}"
+  ].join("\n");
+  function fillAnswer(node, field) {
+    const answer = responseText(field);
+    const blank = !answer.trim();
+    node.textContent = blank ? "Not answered" : answer;
+    node.classList.toggle("unanswered", blank);
+    node.classList.toggle("preformatted", !blank && /(?:^|\n)[ \t]+|\t| {2,}/.test(answer));
+  }
+  function clearPrint() {
+    document.querySelectorAll(".math107-print-response").forEach(node => node.remove());
+    document.querySelectorAll(".math107-print-field,.math107-print-grid").forEach(node => {
+      node.classList.remove("math107-print-field", "math107-print-grid");
+    });
+    document.body.classList.remove("math107-print-ready");
+  }
+  function preparePrint() {
+    const main = document.querySelector("main");
+    if (!main) return;
+    clearPrint();
+    // Weeks 1–7 also have a legacy beforeprint hook. Replace its mirrors
+    // so there is exactly one response per field.
+    main.querySelectorAll(".print-answer").forEach(node => node.remove());
+    const name = document.getElementById("studentName");
+    const printName = document.getElementById("printName");
+    if (printName) printName.textContent = "Student: " + (name?.value.trim() || "________________________");
+    main.querySelectorAll(fieldSelector).forEach(field => {
+      if (field.type === "hidden" || field.id === "studentName" || field.closest("[hidden],.no-print,.screenonly")) return;
+      const answer = document.createElement("div");
+      answer.className = "math107-print-response";
+      fillAnswer(answer, field);
+      field.classList.add("math107-print-field");
+      field.after(answer);
+      // A long response should be able to flow across printed pages.
+      for (let parent = field.parentElement; parent && parent !== main; parent = parent.parentElement) {
+        if (parent.matches(".grid,.grid2,.grid3,.math-row")) parent.classList.add("math107-print-grid");
+      }
+    });
+    document.body.classList.add("math107-print-ready");
+  }
+  function initPrint() {
+    const main = document.querySelector("main");
+    if (!main || !main.querySelector(fieldSelector)) return;
+    const style = document.createElement("style");
+    style.textContent = printCSS;
+    document.head.appendChild(style);
+    const name = document.getElementById("studentName");
+    const key = "math107_submission_student_name";
+    if (name) {
+      // Keep the original per-lab storage intact; only share the name.
+      try {
+        if (!name.value.trim()) name.value = localStorage.getItem(key) || "";
+      } catch (_) {}
+      name.addEventListener("input", () => {
+        try { localStorage.setItem(key, name.value); } catch (_) {}
+      });
+    }
+    window.addEventListener("beforeprint", preparePrint);
+    window.addEventListener("afterprint", clearPrint);
+    // Direct preparation also covers print buttons in browsers which
+    // dispatch beforeprint late. Existing answer autosave stays untouched.
+    document.addEventListener("click", event => {
+      const button = event.target.closest?.("[data-print-work],#printlab,#printwork");
+      if (!button) return;
+      const status = document.getElementById("printStatus");
+      if (name && !name.value.trim()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (status) status.textContent = "Enter your name before printing your completed work.";
+        name.focus();
+        return;
+      }
+      if (status) status.textContent = "";
+      preparePrint();
+      // Existing module print handlers still run (including save-now in
+      // Weeks 1–7); the capstone and legacy labs retain their own button.
+    }, true);
+  }
+
   function freezeResponses(original, copy) {
     const sourceFields = Array.from(original.querySelectorAll("input,select,textarea"));
     const savedFields = Array.from(copy.querySelectorAll("input,select,textarea"));
@@ -51,9 +148,7 @@
       if (!source) { field.remove(); return; }
       const result = document.createElement("div");
       result.className = "submission-answer";
-      const answer = responseText(source).trim();
-      result.textContent = answer || "Not answered";
-      if (!answer) result.classList.add("unanswered");
+      fillAnswer(result, source);
       field.replaceWith(result);
     });
   }
@@ -119,7 +214,7 @@
     copy.removeAttribute("data-legacy-store");
     // Remove checking UI and answer keys, but keep all question wording and figures.
     copy.querySelectorAll(".student-bar,.progress,.no-print,.actions,.next,.footer,.print-name," +
-      ".print-answer,.field-feedback,.section-feedback,button,script").forEach(function (node) { node.remove(); });
+      ".print-answer,.math107-print-response,.field-feedback,.section-feedback,.tools,.screenonly,#saveStatus,#savestatus,button,script").forEach(function (node) { node.remove(); });
     copy.querySelectorAll("[hidden]").forEach(function (node) { node.remove(); });
     copy.querySelectorAll("[data-answer],[data-hint],[data-tolerance],[data-success]").forEach(function (node) {
       ["data-answer","data-hint","data-tolerance","data-success"].forEach(function (attr) { node.removeAttribute(attr); });
@@ -130,7 +225,7 @@
   }
 
   async function downloadFilledLab(button) {
-    const main = document.querySelector("main[data-answer-store]");
+    const main = document.querySelector("main");
     const nameControl = document.getElementById("studentName");
     const status = document.getElementById("printStatus");
     if (!main || !nameControl) return;
@@ -190,8 +285,13 @@
   }
 
   function init() {
-    const button = document.querySelector("[data-download-filled-html]");
-    if (button) button.addEventListener("click", function () { downloadFilledLab(button); });
+    initPrint();
+    document.querySelectorAll("[data-download-filled-html]").forEach(function (button) {
+      // Replace the old Weeks 8–9 HTML download handlers with a static,
+      // self-contained completed copy, never a script that reloads storage.
+      button.onclick = null;
+      button.addEventListener("click", function () { downloadFilledLab(button); });
+    });
   }
 
   if (typeof module === "object" && module.exports) {
