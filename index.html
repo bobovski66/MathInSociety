@@ -214,8 +214,7 @@ window.typesetMath = function(nodes){
       <small id="sideMastery">0 assessments mastered</small>
     </div>
     <div class="sidebar-actions">
-      <button id="exportBtn">Export progress</button>
-      <button id="importBtn">Import progress</button>
+      <button id="importBtn">Restore existing progress backup</button>
       <input type="file" id="importFile" accept="application/json" class="sr-only">
     </div>
   </aside>
@@ -278,7 +277,7 @@ window.typesetMath = function(nodes){
         <div class="page-head">
           <div class="eyebrow">Saved in this browser</div>
           <h2>Grades</h2>
-          <p>The gradebook updates whenever a task is checked or an assessment answer is mastered. Export progress before changing devices or clearing browser data.</p>
+          <p>The gradebook updates whenever a task is checked or an assessment answer is mastered. Progress is saved in this browser; changing devices or clearing browser data may make it unavailable.</p>
         </div>
         <div class="dashboard-grid">
           <div class="metric"><div class="label">Current percentage</div><div class="big" id="gradeOverall">—</div><div class="sub" id="gradeOverallNote">No work started</div></div>
@@ -319,10 +318,10 @@ window.typesetMath = function(nodes){
           <h3>Assessment feedback</h3>
           <p>Press <em>Check my current answers</em>. Correct questions become locked and are saved. An incorrect response receives a small hint but not the answer. Decimal answers are accepted within a gentle tolerance, so harmless rounding differences will not block progress.</p>
           <h3>Saving progress</h3>
-          <p>Course-page progress is stored in this browser using local storage. Use Export Progress to create a backup file and Import Progress to restore it on another device or browser.</p>
+          <p>Course-page progress is stored in this browser using local storage. If you already have a progress backup, use Restore existing progress backup to recover it. Course progress is not a lab submission.</p>
           <h3>Saving completed labs</h3>
-          <p>Each weekly lab saves responses locally in the browser and can be printed or saved as PDF from the browser. The application pages are deliberately open-ended: they are for using the mathematics, not merely repeating a calculation.</p>
-          <div class="notice warn"><strong>Privacy and limitations:</strong> This static page does not send grades to an instructor or server. A printed or exported grade report can be submitted separately if required.</div>
+          <p>Each weekly lab saves responses locally in the browser. Use Print / save PDF or Download completed HTML on the lab page, then upload the resulting file to the Canvas assignment. The application pages are deliberately open-ended: they are for using the mathematics, not merely repeating a calculation.</p>
+          <div class="notice warn"><strong>Privacy and limitations:</strong> This static page does not send grades to an instructor or server. A printed grade report can be submitted separately if required.</div>
           <button class="danger-btn no-print" id="resetBtn">Reset all course progress</button>
         </div>
       </section>
@@ -749,13 +748,6 @@ function updateAssessmentHeader(){
   document.getElementById('checkAssessmentBtn').textContent=s.complete?'All answers correct':'Check answers';
   document.getElementById('checkAssessmentBtn').disabled=s.complete;
 }
-function exportProgress(){
-  const payload={course:'MATH 107 Math in Society',exportedAt:new Date().toISOString(),state};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  const name=(state.studentName||'student').trim().replace(/[^a-z0-9]+/gi,'_');
-  a.download=`Math107_MathInSociety_progress_${name}.json`;a.click();URL.revokeObjectURL(a.href);
-}
 function importProgress(file){
   const reader=new FileReader();
   reader.onload=()=>{
@@ -780,7 +772,6 @@ document.getElementById('studentName').addEventListener('input',e=>{state.studen
 document.getElementById('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';saveState();applyTheme();});
 document.getElementById('assessmentBack').addEventListener('click',()=>showView('modulesView'));
 document.getElementById('checkAssessmentBtn').addEventListener('click',checkAssessment);
-document.getElementById('exportBtn').addEventListener('click',exportProgress);
 document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change',e=>{if(e.target.files[0])importProgress(e.target.files[0]);e.target.value='';});
 document.getElementById('resetBtn').addEventListener('click',()=>{
